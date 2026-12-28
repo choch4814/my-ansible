@@ -1,0 +1,7 @@
+---
+- hosts: all
+  tasks:
+    - name: restart sshd service
+      ansible.builtin.service:    # 모듈 이름
+        name: sshd
+        state: restarted
