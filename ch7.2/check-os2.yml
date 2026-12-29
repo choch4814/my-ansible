@@ -1,0 +1,12 @@
+---
+
+- hosts: all
+
+  tasks:
+    - name: Print os type
+      ansible.builtin.debug:
+        msg: >
+          OS type: {{ ansible_facts['distribution'] }}
+          OS version: {{ ansible_facts['distribution_version'] }}
+      when: ansible_facts['distribution'] == "CentOS" or
+        ansible_facts['distribution'] == "8"
